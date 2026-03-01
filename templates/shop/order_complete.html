@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Order Complete - E-Store{% endblock %}
+
+{% block content %}
+<div
+    style="max-width: 600px; margin: 4rem auto; text-align: center; background: white; padding: 4rem; border-radius: var(--radius); box-shadow: var(--shadow-lg);">
+    <div
+        style="width: 80px; height: 80px; background: #dcfce7; color: #166534; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 2.5rem; margin: 0 auto 2rem;">
+        ✓
+    </div>
+    <h1 style="font-size: 2.5rem; margin-bottom: 1rem;">Order Placed!</h1>
+    <p style="color: var(--text-secondary); font-size: 1.25rem; margin-bottom: 2rem;">
+        Thank you, {{ order.full_name }}. Your order <strong>#{{ order.id }}</strong> has been successfully placed.
+    </p>
+    <div
+        style="background: #f8fafc; padding: 1.5rem; border-radius: var(--radius); margin-bottom: 2rem; border: 1px dashed var(--border-color);">
+        <p>Total Paid: <strong>${{ order.total_price }}</strong></p>
+    </div>
+    <a href="{% url 'home' %}" class="btn btn-primary" style="min-width: 200px;">Back to Shop</a>
+</div>
+{% endblock %}

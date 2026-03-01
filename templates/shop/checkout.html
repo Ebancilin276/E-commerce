@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}Checkout - E-Store{% endblock %}
+
+{% block content %}
+<div class="cart-container" style="max-width: 900px; margin: 2rem auto;">
+    <h1 style="margin-bottom: 2rem; text-align: center;">Checkout</h1>
+
+    <div style="display: grid; grid-template-columns: 1fr 350px; gap: 3rem;">
+        <form method="post" class="checkout-form">
+            {% csrf_token %}
+            <h3 style="margin-bottom: 1.5rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem;">
+                Shipping Details</h3>
+
+            <div class="form-group">
+                <label for="full_name">Full Name</label>
+                <input type="text" name="full_name" id="full_name" required placeholder="John Doe">
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" name="email" id="email" required placeholder="john@example.com">
+            </div>
+
+            <div class="form-group">
+                <label for="address">Shipping Address</label>
+                <textarea name="address" id="address" rows="3" required placeholder="123 Main St, Apt 4B"></textarea>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                <div class="form-group">
+                    <label for="city">City</label>
+                    <input type="text" name="city" id="city" required placeholder="New York">
+                </div>
+                <div class="form-group">
+                    <label for="zip_code">ZIP Code</label>
+                    <input type="text" name="zip_code" id="zip_code" required placeholder="10001">
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%; height: 56px; margin-top: 1rem;">
+                Complete Purchase
+            </button>
+        </form>
+
+        <div class="order-summary"
+            style="background: #f8fafc; padding: 2rem; border-radius: var(--radius); border: 1px solid var(--border-color); align-self: flex-start;">
+            <h3 style="margin-bottom: 1.5rem;">Order Summary</h3>
+            {% for item in cart.items.all %}
+            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-size: 0.95rem;">
+                <span>{{ item.quantity }}x {{ item.product.name }}</span>
+                <span>${{ item.total_price }}</span>
+            </div>
+            {% endfor %}
+            <div
+                style="margin-top: 1.5rem; padding-top: 1.5rem; border-top: 2px solid var(--border-color); display: flex; justify-content: space-between; font-weight: 800; font-size: 1.25rem;">
+                <span>Total</span>
+                <span color="var(--primary-color)">${{ cart_total }}</span>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

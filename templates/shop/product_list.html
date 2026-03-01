@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Shop - E-Store{% endblock %}
+
+{% block content %}
+<header style="margin-bottom: 3rem; text-align: center;">
+    <h1 style="font-size: 2.5rem; font-weight: 800;">Featured Products</h1>
+    <p style="color: var(--text-secondary);">Premium quality, precisely for you.</p>
+</header>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        {% if product.name|lower == 'headphones' %}
+        <img src="{% static 'images/headphones.jpg' %}" alt="Headphones">
+        {% elif product.name|lower == 'watch' %}
+        <img src="{% static 'images/watch.jpg' %}" alt="Watch">
+        {% elif product.name|lower == 'bag' %}
+        <img src="{% static 'images/bag.jpg' %}" alt="Bag">
+        {% else %}
+        <div
+            style="height:220px; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#94a3b8;">
+            No Image</div>
+        {% endif %}
+        <div class="product-info">
+            <h3 class="product-title">{{ product.name }}</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem; flex-grow: 1;">
+                {{ product.description|truncatewords:15 }}
+            </p>
+            <div class="product-price">${{ product.price }}</div>
+            <div style="display: flex; gap: 1rem;">
+                <a href="{% url 'product_detail' product.pk %}" class="btn btn-outline" style="flex: 1;">Details</a>
+                <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary" style="flex: 1;">Add to Cart</a>
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <p style="text-align: center; grid-column: 1/-1;">No products found. Please add some in the admin panel.</p>
+    {% endfor %}
+</div>
+{% endblock %}

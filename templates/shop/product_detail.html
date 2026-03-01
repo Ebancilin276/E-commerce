@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}{{ product.name }} - E-Store{% endblock %}
+
+{% block content %}
+<div
+    style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 4rem; margin-top: 2rem; align-items: flex-start;">
+    <div style="border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow-md);">
+        {% if product.name|lower == 'headphones' %}
+        <img src="{% static 'images/headphones.jpg' %}" alt="Headphones"
+            style="width: 100%; height: auto; display: block;">
+        {% elif product.name|lower == 'watch' %}
+        <img src="{% static 'images/watch.jpg' %}" alt="Watch" style="width: 100%; height: auto; display: block;">
+        {% elif product.name|lower == 'bag' %}
+        <img src="{% static 'images/bag.jpg' %}" alt="Bag" style="width: 100%; height: auto; display: block;">
+        {% else %}
+        <div
+            style="aspect-ratio: 1/1; background:#e2e8f0; display:flex; align-items:center; justify-content:center; color:#94a3b8;">
+            No Image</div>
+        {% endif %}
+    </div>
+
+    <div>
+        <nav style="margin-bottom: 1rem; color: var(--text-secondary); font-size: 0.9rem;">
+            <a href="{% url 'home' %}">Shop</a> / {{ product.name }}
+        </nav>
+        <h1 style="font-size: 3rem; margin-bottom: 1rem; line-height: 1.1;">{{ product.name }}</h1>
+        <div style="font-size: 2rem; color: var(--primary-color); font-weight: 800; margin-bottom: 2rem;">
+            ${{ product.price }}
+        </div>
+
+        <div
+            style="margin-bottom: 2rem; padding: 2rem; background: white; border-radius: var(--radius); border: 1px solid var(--border-color);">
+            <h3 style="margin-bottom: 1rem;">Product Description</h3>
+            <p style="color: var(--text-secondary); font-size: 1.1rem;">{{ product.description }}</p>
+        </div>
+
+        <div style="display: flex; gap: 1.5rem;">
+            <a href="{% url 'add_to_cart' product.id %}" class="btn btn-primary"
+                style="flex: 1; height: 56px; font-size: 1.1rem;">
+                Add to Shopping Cart
+            </a>
+        </div>
+
+        <div style="margin-top: 2rem; display: flex; gap: 2rem; color: var(--text-secondary); font-size: 0.9rem;">
+            <span><i class="fas fa-truck"></i> Free Shipping</span>
+            <span><i class="fas fa-shield-alt"></i> 1 Year Warranty</span>
+        </div>
+    </div>
+</div>
+{% endblock %}

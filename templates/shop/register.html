@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block title %}Register - E-Store{% endblock %}
+
+{% block content %}
+<div class="auth-form">
+    <h1 style="text-align: center; margin-bottom: 0.5rem;">Create Account</h1>
+    <p style="text-align: center; color: var(--text-secondary); margin-bottom: 2rem;">Join us for a premium shopping
+        experience.</p>
+
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+        <div class="form-group">
+            <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+            {{ field }}
+            {% if field.help_text %}
+            <small style="display: block; color: var(--text-secondary); margin-top: 0.25rem; font-size: 0.75rem;">
+                {{ field.help_text }}
+            </small>
+            {% endif %}
+            {% if field.errors %}
+            <div style="color: #ef4444; font-size: 0.85rem; margin-top: 0.25rem;">
+                {{ field.errors|first }}
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+
+        <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">Create Account</button>
+    </form>
+
+    <div style="margin-top: 2rem; text-align: center; font-size: 0.95rem;">
+        Already have an account? <a href="{% url 'login' %}"
+            style="color: var(--primary-color); font-weight: 600;">Login here</a>
+    </div>
+</div>
+{% endblock %}

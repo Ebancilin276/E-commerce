@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Your Cart - E-Store{% endblock %}
+
+{% block content %}
+<div class="cart-container">
+    <h1 style="margin-bottom: 2rem;">Shopping Cart</h1>
+
+    {% if cart.items.all %}
+    <div class="cart-items-header"
+        style="display: grid; grid-template-columns: 100px 1fr auto auto auto; gap: 1.5rem; padding-bottom: 1rem; border-bottom: 2px solid var(--border-color); color: var(--text-secondary); font-weight: 600;">
+        <div>Product</div>
+        <div>Details</div>
+        <div>Quantity</div>
+        <div>Subtotal</div>
+        <div>Action</div>
+    </div>
+
+    {% for item in cart.items.all %}
+    <div class="cart-item">
+        <div style="border-radius: 8px; overflow: hidden;">
+            {% if item.product.name|lower == 'headphones' %}
+            <img src="{% static 'images/headphones.jpg' %}" alt="Headphones"
+                style="width: 100px; height: 100px; object-fit: cover;">
+            {% elif item.product.name|lower == 'watch' %}
+            <img src="{% static 'images/watch.jpg' %}" alt="Watch"
+                style="width: 100px; height: 100px; object-fit: cover;">
+            {% elif item.product.name|lower == 'bag' %}
+            <img src="{% static 'images/bag.jpg' %}" alt="Bag" style="width: 100px; height: 100px; object-fit: cover;">
+            {% else %}
+            <div style="width: 100px; height: 100px; background:#e2e8f0;"></div>
+            {% endif %}
+        </div>
+        <div>
+            <h3 style="margin-bottom: 0.25rem;">{{ item.product.name }}</h3>
+            <p style="color: var(--text-secondary); font-size: 0.9rem;">Price: ${{ item.product.price }}</p>
+        </div>
+        <div class="quantity-controls">
+            <form action="{% url 'update_cart' item.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="decrement">
+                <button type="submit" class="quantity-btn">-</button>
+            </form>
+            <span style="width: 30px; text-align: center; font-weight: 700;">{{ item.quantity }}</span>
+            <form action="{% url 'update_cart' item.id %}" method="post">
+                {% csrf_token %}
+                <input type="hidden" name="action" value="increment">
+                <button type="submit" class="quantity-btn">+</button>
+            </form>
+        </div>
+        <div style="font-weight: 700;">${{ item.total_price }}</div>
+        <div>
+            <a href="{% url 'remove_from_cart' item.id %}" class="btn btn-outline btn-danger"
+                style="height: 32px; min-width: 80px; padding: 0; font-size: 0.85rem; border: none; background: #fee2e2; color: #ef4444;">
+                Remove
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="cart-summary">
+        <div class="total-amount">
+            Total: <span style="color: var(--primary-color);">${{ cart_total }}</span>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 1rem;">
+            <a href="{% url 'home' %}" class="btn btn-outline" style="min-width: 180px;">Continue Shopping</a>
+            <a href="{% url 'checkout' %}" class="btn btn-primary" style="min-width: 180px;">Proceed to Checkout</a>
+        </div>
+    </div>
+    {% else %}
+    <div style="text-align: center; padding: 4rem 0;">
+        <p style="font-size: 1.25rem; color: var(--text-secondary); margin-bottom: 2rem;">Your cart is empty.</p>
+        <a href="{% url 'home' %}" class="btn btn-primary">Go Shopping</a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}
